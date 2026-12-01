@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أدوات PDF - الملفات بتفضل على جهازك</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>أدوات PDF</h1>
+  <p>كل المعالجة بتتم جوه المتصفح بتاعك. الملفات عمرها ما بتتبعت لأي سيرفر.</p>
+</header>
+<nav id="tabs">
+  <button data-tool="merge" class="active">دمج</button>
+  <button data-tool="split">تقسيم</button>
+  <button data-tool="reorder">ترتيب الصفحات</button>
+  <button data-tool="img2pdf">صور إلى PDF</button>
+  <button data-tool="extract">استخراج صفحات</button>
+  <button data-tool="rotate">تدوير</button>
+</nav>
+<main>
+  <section id="tool-merge" class="tool">
+    <h2>دمج ملفات PDF</h2>
+    <p class="hint">اختار ملفين أو أكتر. رتبهم بالأسهم.</p>
+    <div class="drop" data-accept=".pdf,application/pdf" data-multi="1">اسحب الملفات هنا أو اضغط للاختيار<input type="file" accept="application/pdf" multiple hidden></div>
+    <ul class="files"></ul>
+    <button class="primary go">دمج وتحميل</button>
+  </section>
+
+  <section id="tool-split" class="tool" hidden>
+    <h2>تقسيم ملف PDF</h2>
+    <div class="drop" data-accept=".pdf" data-multi="0">اسحب ملف PDF هنا أو اضغط للاختيار<input type="file" accept="application/pdf" hidden></div>
+    <p class="info"></p>
+    <label><input type="radio" name="splitmode" value="ranges" checked> حسب نطاقات (مثال: 1-3, 4-6, 9) كل نطاق ملف</label>
+    <input type="text" class="ranges" placeholder="1-3, 4-6, 9" dir="ltr">
+    <label><input type="radio" name="splitmode" value="each"> كل صفحة في ملف لوحدها</label>
+    <button class="primary go">تقسيم وتحميل (ZIP)</button>
+  </section>
+
+  <section id="tool-reorder" class="tool" hidden>
+    <h2>ترتيب الصفحات</h2>
+    <p class="hint">حرك كل صفحة بالأسهم أو احذفها، وبعدين احفظ.</p>
+    <div class="drop" data-accept=".pdf" data-multi="0">اسحب ملف PDF هنا أو اضغط للاختيار<input type="file" accept="application/pdf" hidden></div>
+    <div class="grid"></div>
+    <button class="primary go">حفظ الترتيب الجديد</button>
+  </section>
+
+  <section id="tool-img2pdf" class="tool" hidden>
+    <h2>تحويل صور إلى PDF</h2>
+    <p class="hint">JPG وPNG وWebP. كل صورة في صفحة.</p>
+    <div class="drop" data-accept="image/*" data-multi="1">اسحب الصور هنا أو اضغط للاختيار<input type="file" accept="image/*" multiple hidden></div>
+    <ul class="files"></ul>
+    <label>حجم الصفحة:
+      <select class="pagesize"><option value="fit">نفس حجم الصورة</option><option value="a4">A4</option></select>
+    </label>
+    <button class="primary go">تحويل وتحميل</button>
+  </section>
+
+  <section id="tool-extract" class="tool" hidden>
+    <h2>استخراج صفحات</h2>
+    <p class="hint">اضغط على الصفحات اللي عايزها، أو اكتب أرقامها.</p>
+    <div class="drop" data-accept=".pdf" data-multi="0">اسحب ملف PDF هنا أو اضغط للاختيار<input type="file" accept="application/pdf" hidden></div>
+    <input type="text" class="ranges" placeholder="مثال: 1-3, 7" dir="ltr">
+    <div class="grid"></div>
+    <button class="primary go">استخراج وتحميل</button>
+  </section>
+
+  <section id="tool-rotate" class="tool" hidden>
+    <h2>تدوير الصفحات</h2>
+    <p class="hint">لف صفحة واحدة بزرارها، أو لف الكل.</p>
+    <div class="drop" data-accept=".pdf" data-multi="0">اسحب ملف PDF هنا أو اضغط للاختيار<input type="file" accept="application/pdf" hidden></div>
+    <div class="row"><button class="all-left">لف الكل يسار</button><button class="all-right">لف الكل يمين</button></div>
+    <div class="grid"></div>
+    <button class="primary go">حفظ وتحميل</button>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<footer>مبني بمكتبات مفتوحة المصدر: pdf-lib (MIT) وPDF.js (Apache 2.0) وJSZip (MIT).</footer>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
